@@ -101,6 +101,10 @@ test("build publishes only public artifacts, not sources or editor", async (t) =
     ),
   );
   const html = await readFile(path.join(directory, "index.html"), "utf8");
+  const theme = html.match(/src="\.\/(theme\.[a-f0-9]{12}\.js)"/);
+  assert.ok(theme, "theme initialization uses a versioned local script");
+  assert.ok(files.includes(theme[1]));
+  assert.ok(html.indexOf(theme[1]) < html.indexOf('rel="stylesheet"'));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   for (const id of ["about", "experience", "work", "writing", "contact"])
     assert.ok(html.includes(`id="${id}"`));

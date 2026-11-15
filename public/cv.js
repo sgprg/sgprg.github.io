@@ -1,3 +1,3 @@
-document
-  .getElementById("print-cv")
-  .addEventListener("click", () => window.print());
+const button = document.getElementById("print-cv");
+button.hidden = false;
+button.addEventListener("click", () => window.print());

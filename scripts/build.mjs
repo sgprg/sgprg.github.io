@@ -30,19 +30,19 @@ export function renderProfile(input) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(p.name)} — AI Infrastructure & Product Leadership</title>
-<meta name="description" content="${e(p.intro)}"><meta name="theme-color" content="#f6f7f5">
+<meta name="description" content="${e(p.intro)}"><meta name="theme-color" content="#f6f5ef">
 <meta property="og:type" content="profile"><meta property="og:title" content="${e(p.name)} — ${e(p.role)}"><meta property="og:description" content="${e(p.intro)}"><meta property="og:url" content="${e(p.siteUrl)}">
 <meta name="twitter:card" content="summary"><link rel="canonical" href="${e(p.siteUrl)}"><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css"><script type="application/ld+json">${schema}</script><script src="./app.js" defer></script>
+<script src="./theme.js"></script><link rel="stylesheet" href="./style.css"><script type="application/ld+json">${schema}</script><script src="./app.js" defer></script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="#top" aria-label="${e(p.name)}, home"><span class="monogram">sg<span>/</span></span><span class="brand-name">${e(p.name)}</span></a>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Focus</a><a href="#writing">Writing</a></nav><a class="header-contact" href="#contact">Let’s talk ${arrow}</a></header>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Focus</a><a href="#writing">Writing</a></nav><div class="header-actions"><a class="header-contact" href="#contact">Let’s talk ${arrow}</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark high-contrast theme" aria-pressed="false" title="Use dark high-contrast theme" hidden><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.7 8.7 0 1 0 20.5 13Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header>
 <main id="main"><section class="hero page-width" id="top" aria-labelledby="hero-title">
-<div class="hero-copy"><p class="eyebrow">${e(p.name)} <span>/</span> ${e(p.location)}</p><h1 id="hero-title">${lines(p.headline)}</h1><p class="hero-role">${e(p.role)}</p><p class="hero-intro">${e(p.intro)}</p>
+<div class="hero-copy"><p class="hero-role">${e(p.role)}</p><h1 id="hero-title">${e(p.name)}</h1><p class="hero-headline">${lines(p.headline)}</p><p class="hero-intro">${e(p.intro)}</p>
 <div class="hero-actions"><a class="button primary" href="#experience">Career & achievements <span aria-hidden="true">↓</span></a><a class="text-link" href="./cv/">View & print CV ${arrow}</a></div>
 <p class="current-role"><span class="small-line" aria-hidden="true"></span>${e(p.current)}</p></div>
-<figure class="portrait"><div class="portrait-frame"><img src="./assets/sergey-goncharov.jpg" alt="${e(p.name)}" width="450" height="450" fetchpriority="high"><span class="portrait-corner" aria-hidden="true">SG /</span></div><figcaption><span>Architecture meets product.</span><span>Prague / Global</span></figcaption></figure>
+<figure class="portrait"><div class="portrait-frame"><img src="./assets/sergey-goncharov.jpg" alt="${e(p.name)}" width="450" height="450" fetchpriority="high"></div><figcaption><span>${e(p.location)}</span><span>Infrastructure · Product · AI</span></figcaption></figure>
 </section>
 <div class="career-strip page-width" aria-label="Career across"><span>Built on experience at</span><div><span>HP / HPE</span><span>Red Hat</span><span>Mirantis</span><span>Virtuozzo</span></div></div>
 <section id="about" class="section page-width" aria-labelledby="about-title">${label("01", "Perspective")}<div class="section-body"><h2 id="about-title">${lines(p.aboutTitle)}</h2><div class="about-copy">${p.about.map((t) => `<p>${e(t)}</p>`).join("")}</div><div class="expertise-grid">${p.expertise.map((x, i) => `<article><span class="micro-index">0${i + 1}</span><h3>${e(x.title)}</h3><p>${e(x.description)}</p>${tags(x.skills)}</article>`).join("")}</div></div></section>
@@ -57,7 +57,21 @@ ${renderPhilosophy(p)}
 
 export function renderCv(p) {
   validateProfile(p);
-  return `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(p.name)} — CV</title><meta name="robots" content="noindex"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../cv.css"><script src="../cv.js" defer></script></head><body><div class="cv-toolbar"><a href="../">← Back to biography</a><button id="print-cv">Print / Save as PDF</button></div><main><header><h1>${e(p.name)}</h1><p class="role">${e(p.role)}</p><p>${e(p.location)} · <a href="${e(p.bookingUrl)}">Book a meeting with me</a> · <a href="${e(p.linkedin)}">LinkedIn / sergeyrh</a></p></header><section><h2>Profile</h2><p>${e(p.intro)}</p></section><section><h2>Experience</h2>${p.experience.map((x) => `<article><div class="job-heading"><h3>${e(x.company)}</h3><span>${e(x.period)}</span></div><p class="job-role">${e(x.role)}</p><p>${e(x.summary)}</p><ul>${x.highlights.map((h) => `<li>${e(h)}</li>`).join("")}</ul></article>`).join("")}<p>${e(p.additionalExperience)}</p></section><section><h2>Selected achievements</h2>${p.achievements.map((x) => `<article><h3>${e(x.title)} <span class="status">${e(x.context)}</span></h3><p>${e(x.description)}</p></article>`).join("")}</section><section><h2>Expertise</h2>${p.expertise.map((x) => `<p><strong>${e(x.title)}:</strong> ${e(x.skills.join(", "))}.</p>`).join("")}</section><section><h2>Education & credentials</h2><p>${e(p.education)}</p><p>${e(p.credentials.join(" · "))}</p><p><strong>Languages:</strong> ${e(p.languages)}</p></section></main></body></html>`;
+  const cvText = (value) => e(value).replace(/[\u2010-\u2015]/g, "-");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(p.name)} — CV</title><meta name="robots" content="noindex"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../cv.css"><script src="../cv.js" defer></script></head>
+<body><a class="skip-link" href="#cv-main">Skip to CV</a>
+<div class="cv-toolbar"><a href="../">← Back to biography</a><div><p>Print-ready CV</p><span>A4 · Save as PDF in your browser’s print dialog</span></div><button id="print-cv" type="button" hidden>Print / Save as PDF <span aria-hidden="true">↗</span></button><noscript>Use your browser’s Print command to save a PDF.</noscript></div>
+<main id="cv-main" class="cv-document" aria-label="${e(p.name)} curriculum vitae">
+<aside class="cv-sidebar" aria-label="Contact, expertise and credentials"><div class="cv-portrait"><img src="../assets/sergey-goncharov.jpg" alt="${e(p.name)}" width="450" height="450"></div><p class="cv-location">${e(p.location)}</p>
+<div class="cv-contact"><a href="${e(p.siteUrl)}">${e(new URL(p.siteUrl).hostname)}</a><a href="${e(p.linkedin)}">LinkedIn / sergeyrh</a><a href="${e(p.bookingUrl)}">Book a meeting with me</a></div>
+<section><h2>Expertise</h2>${p.expertise.map((x) => `<div class="cv-skill"><h3>${e(x.title)}</h3><p>${e(x.skills.join(" · "))}</p></div>`).join("")}</section>
+<section><h2>Education</h2><p>${cvText(p.education)}</p></section><section><h2>Credentials</h2><ul class="cv-credentials">${p.credentials.map(c=>`<li>${e(c)}</li>`).join("")}</ul></section><section><h2>Languages</h2><p>${e(p.languages)}</p></section></aside>
+<div class="cv-content"><header class="cv-identity"><h1>${e(p.name)}</h1><p class="cv-role">${e(p.role)}</p></header>
+<section class="cv-profile"><h2>Profile</h2><p>${e(p.intro)}</p></section>
+<section class="cv-achievements"><h2>Selected achievements</h2>${p.achievements.map((x) => `<article><p class="cv-context">${e(x.context)}</p><h3>${e(x.title)}</h3><p>${e(x.description)}</p></article>`).join("")}</section>
+<section class="cv-experience"><h2>Professional experience</h2>${p.experience.map((x) => `<article class="cv-job"><div class="job-heading"><h3>${e(x.company)}</h3><p class="job-period">${cvText(x.period)}</p></div><p class="job-role">${e(x.role)}</p><p>${e(x.summary)}</p><ul>${x.highlights.map((h) => `<li>${cvText(h)}</li>`).join("")}</ul></article>`).join("")}<p class="cv-earlier">${cvText(p.additionalExperience)}</p></section></div>
+</main><p class="cv-print-help">For the cleanest export, use A4 at 100% scale and turn off browser headers and footers.</p></body></html>`;
 }
 
 export async function build({
@@ -77,6 +91,7 @@ export async function build({
     "assets/favicon.svg",
     "assets/sergey-goncharov.jpg",
     "app.js",
+    "theme.js",
     "cv.js",
     "style.css",
     "cv.css",

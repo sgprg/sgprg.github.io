@@ -37,6 +37,8 @@ The visual editor runs **only on your computer**. There is no public write API, 
 - `content/profile.json` — all biography, experience, expertise, project, writing and contact content.
 - `public/assets/sergey-goncharov.jpg` — portrait; replace this file to update the photo.
 - `public/style.css` — layout, colors and typography.
+- `public/theme.js` — the light / dark high-contrast switch and its local preference.
+- `public/cv.css` and `public/cv.js` — the CV preview, print layout and export action.
 - `scripts/build.mjs` — static biography and CV templates.
 - `scripts/philosophy.mjs` — the three working-philosophy views, interview numbering and growth-stack layout.
 - `editor/` and `scripts/server.mjs` — local visual editor, excluded from the deployed output.
@@ -46,7 +48,9 @@ The biography leads with career experience and specific contributions. The **Ach
 
 In **A working philosophy**, **PM interviews** in the editor maintains the title, introduction, phases and steps; numbering follows their saved order automatically. **PM growth** maintains the title, introduction and layers, including each practice's explanation and practical tip. Keep layers in foundation-first order in the editor; the page displays the foundation at the bottom of the stack and opens it first. All three views use `content/profile.json` and remain readable without JavaScript or when printed.
 
-The CV at `/cv/` is generated from the same content. Click **Print / Save as PDF** and select A4 paper; browser header/footer settings are optional. This keeps future CV exports aligned with the site. The original private CVs and assessments are not part of this repository.
+The CV at `/cv/` is generated from the same content. It is a separate, always-light preview with a portrait and credentials sidebar, selected achievements and complete experience. Click **Print / Save as PDF**, select A4 at 100% scale, and turn off browser headers and footers. Print styling keeps entries together, removes preview controls and adds page numbers in browsers that support page margin boxes. The current profile exports to two A4 pages in Chrome; later content changes and browser settings can change the page count. The original private CVs and assessments are not part of this repository.
+
+The biography starts in the light theme. The small sun/moon button in the header switches to a dark high-contrast palette. This choice is stored only in the visitor's browser as `sg-theme`; no account or tracking service is involved. If storage is unavailable, switching still works for the current page. Without JavaScript the site remains light and readable, and the inactive switch is hidden. The theme script loads before the stylesheet to apply a saved preference before painting. Printed output uses light colors regardless of the selected screen theme.
 
 ## Develop and verify
 
